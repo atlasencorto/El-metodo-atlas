@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MÉTODO ATLAS | La Guía Definitiva para TikTok</title>
+    
+    <!-- Favicon Premium (Letra A Dorada en SVG) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f59e0b' /><stop offset='100%25' stop-color='%23b45309' /></linearGradient></defs><path d='M50 10 L10 90 h20 L40 65 h20 L70 90 h20 Z M44 50 h12 L50 35 Z' fill='url(%23gold)'/></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontShare & FontAwesome (Para los logos de pago perfectos) -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Satoshi', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f6f6f6',
+                            100: '#e7e7e7',
+                            500: '#f59e0b', /* Tono dorado/amarillo del PDF */
+                            900: '#0a0a0a',
+                            950: '#050505',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e7e7e7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; 
+            width: 100%;
+        }
+        /* Efecto de cristal sutil */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Botón primario */
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px -10px rgba(245, 158, 11, 0.4);
+        }
+        
+        /* Borde luminoso animado para Oferta */
+        .glow-border-box {
+            position: relative;
+            background: #080808;
+            z-index: 1;
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .glow-border-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent 70%, #f59e0b 100%);
+            animation: rotateBorder 4s linear infinite;
+            z-index: -2;
+        }
+        .glow-border-box::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: #080808; 
+            border-radius: calc(1.5rem - 2px);
+            z-index: -1;
+        }
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mockup de libro 3D */
+        .book-container {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        .book {
+            position: relative;
+            transform: rotateY(-15deg) rotateX(5deg);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            box-shadow: -15px 25px 40px rgba(0,0,0,0.8);
+        }
+        .book:hover {
+            transform: rotateY(-5deg) rotateX(2deg);
+        }
+        .book-front {
+            background: linear-gradient(180deg, #111 0%, #000 100%);
+            border: 1px solid #333;
+        }
+        .book-edge {
+            background: #fff;
+            transform: rotateY(-90deg);
+            transform-origin: left;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(90deg, #ddd, #eee, #ccc);
+            border-left: 1px solid #999;
+        }
+
+        /* Animaciones base */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        /* Fondo de estrellas ESTÁTICO (Sin animación pesada) */
+        .stars-bg {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 200px 50px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 250px 150px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 300px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 350px 180px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 400px 100px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 500px 500px;
+            /* Degradado que desvanece las estrellas al hacer scroll hacia abajo */
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+        }
+
+        /* Animación de latido (pulse scale) para el botón */
+        @keyframes pulse-scale {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.0); }
+        }
+        .btn-pulse-scale {
+            animation: pulse-scale 2.5s infinite ease-in-out;
+        }
+        
+        /* Acordeón FAQ */
+        .faq-answer {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-answer.open {
+            max-height: 250px; 
+            opacity: 1;
+        }
+
+        /* Modales / Popups */
+        .modal-body {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+        }
+        .modal-active .modal-body {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-500 selection:text-black">
+
+    <!-- Navbar Minimalista -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0 border-white/5 py-4 top-0">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="font-black text-xl tracking-tighter text-white flex items-center gap-2">
+                <!-- Icono Tierra SVG -->
+                <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                ATLAS.
+            </div>
+            <a href="#checkout" class="text-sm font-bold text-white hover:text-brand-500 transition-colors">
+                Descargar Guía &rarr;
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 md:pt-40 md:pb-24 px-6 relative w-full overflow-hidden">
+        
+        <!-- Fondo de Estrellas ESTÁTICO con Degradado -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="stars-bg w-full h-full opacity-40"></div>
+        </div>
+
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-500/[0.05] blur-[100px] rounded-full pointer-events-none z-0"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+            <!-- Text Content -->
+            <div class="w-full lg:w-1/2 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-black/50 backdrop-blur-md text-xs font-bold text-gray-300 tracking-wide uppercase mb-6 animate-fade-up opacity-0">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    La Guía Definitiva (PDF)
+                </div>
+
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tighter mb-6 animate-fade-up opacity-0 delay-100">
+                    El Método <span class="text-brand-500">ATLAS</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-300 mb-8 font-medium leading-relaxed animate-fade-up opacity-0 delay-200 drop-shadow-md">
+                    El sistema exacto (100% orgánico) que utilicé para construir <strong class="text-brand-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.3)]">@atlasencorto</strong> y <strong class="text-brand-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.3)]">@vzlaencorto</strong>, generando <strong class="text-white font-black text-2xl drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]">190 millones de visualizaciones</strong> y más de <strong class="text-white font-black text-2xl drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]">400.000 seguidores</strong>. 
+                    <br><br>
+                    Sin ads. Sin salir en cámara. Solo tu teléfono, internet y esta guía.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-up opacity-0 delay-300">
+                    <!-- Botón conectado a Gumroad con animación -->
+                    <a href="https://atlasencorto.gumroad.com/l/Metodo-atlas?_gl=1*13qol6o*_ga*NTcxMzgzNTc3LjE3ODY3NDIxNjY.*_ga_6LJN6D94N6*czE3ODgwNDUyOTMkbzE1JGcxJHQxNzg4MDQ1Mjk3JGo1NiRsMCRoMA.." target="_blank" class="inline-flex justify-center items-center px-8 py-4 text-lg font-bold rounded-xl btn-gold shadow-lg shadow-brand-500/20 btn-pulse-scale">
+                        Descargar Ahora
+                    </a>
+                </div>
+                <div class="mt-6 flex items-center justify-center lg:justify-start gap-4 text-xs text-gray-400 font-medium animate-fade-up opacity-0 delay-400">
+                    <div class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Lectura Inmediata
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        Pago Seguro vía Gumroad
+                    </div>
+                </div>
+            </div>
+
+            <!-- E-Book Mockup (CSS) -->
+            <div class="w-full lg:w-1/2 flex justify-center animate-fade-up opacity-0 delay-300">
+                <div class="book-container w-64 h-80 md:w-80 md:h-[420px]">
+                    <div class="book w-full h-full rounded-r-lg relative">
+                        <div class="book-front absolute inset-0 rounded-r-lg p-6 flex flex-col justify-between overflow-hidden bg-[#080808]">
+                            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent"></div>
+                            <div class="relative z-10 text-center mt-4">
+                                <p class="text-[10px] text-gray-400 tracking-widest font-bold mb-2">DE UNA IDEA A MILES DE PERSONAS</p>
+                                <p class="text-[10px] text-gray-400 tracking-widest font-bold">EL MÉTODO</p>
+                                <h2 class="text-6xl md:text-7xl font-black text-brand-500 tracking-tighter leading-none mt-2" style="text-shadow: 0 4px 10px rgba(245,158,11,0.3);">ATLAS</h2>
+                            </div>
+                            <div class="relative z-10 text-center mb-4">
+                                <p class="text-xs text-brand-500 font-bold tracking-widest mb-4">CREA. ANALIZA. MEJORA. REPITE.</p>
+                                <p class="text-[9px] md:text-[10px] text-gray-400 font-medium px-4">LA GUÍA DEFINITIVA PARA CRECER EN TIKTOK</p>
+                                <div class="mt-4 border-t border-white/20 pt-4 flex justify-center items-center">
+                                    <span class="text-[10px] text-white font-bold tracking-widest">ATLAS EN CORTO</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-edge"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Authority Bar -->
+    <section class="py-10 border-y border-white/5 bg-[#080808] relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/5">
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-white">400.000+</h3>
+                    <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-widest font-bold mt-1">Seguidores Generados</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-brand-500">190M+</h3>
+                    <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-widest font-bold mt-1">Vistas Orgánicas</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-white">0$</h3>
+                    <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-widest font-bold mt-1">Inversión en Ads</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-white">< 1 Año</h3>
+                    <p class="text-[10px] md:text-xs text-brand-500/80 uppercase tracking-widest font-bold mt-1">Resultados Obtenidos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- El Problema / Shift -->
+    <section class="py-24 px-6 max-w-6xl mx-auto w-full">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+            <div>
+                <h2 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
+                    TikTok no premia al que sube carruseles a ciegas.
+                </h2>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                    Si te estancas en las 200 vistas, no es culpa del algoritmo. Es porque estás compitiendo sin entender las reglas. En esta guía te muestro exactamente cómo diseñar <strong>carruseles de alta retención</strong>.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full glass-panel text-brand-500 flex items-center justify-center flex-shrink-0 font-bold text-lg">1</div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Validación de Nicho</h4>
+                            <p class="text-gray-500 text-sm mt-1">Descubre temas que la gente realmente quiere ver, cruzando alta demanda con tus intereses.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full glass-panel text-brand-500 flex items-center justify-center flex-shrink-0 font-bold text-lg">2</div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Carruseles con Inteligencia Artificial</h4>
+                            <p class="text-gray-500 text-sm mt-1">Te entrego el <em>Prompt Definitivo</em> de Gemini que utilizo para generar estructura, títulos y descripciones en segundos.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full glass-panel text-brand-500 flex items-center justify-center flex-shrink-0 font-bold text-lg">3</div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Escalabilidad (El Método)</h4>
+                            <p class="text-gray-500 text-sm mt-1">Aprende a reciclar contenido viral, crear series y construir una comunidad sólida (Crea, Analiza, Mejora, Repite).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-panel p-8 rounded-3xl border border-white/10 relative">
+                <div class="absolute -top-4 -right-4 bg-brand-500 text-black text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest">
+                    Directo al grano
+                </div>
+                <h3 class="text-xl font-bold text-white mb-6 border-b border-white/10 pb-4">Lo que NO vas a encontrar aquí:</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500 mt-1">✕</span>
+                        <span class="text-gray-400">Páginas de relleno o teoría inútil. Todo es 100% práctico.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500 mt-1">✕</span>
+                        <span class="text-gray-400">Consejos genéricos como "sé constante y sube videos bailando".</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500 mt-1">✕</span>
+                        <span class="text-gray-400">La necesidad de comprar cámaras, micrófonos o luces de estudio.</span>
+                    </li>
+                </ul>
+                
+                <div class="mt-8 bg-white/5 p-4 rounded-xl border border-white/10">
+                    <p class="text-sm text-gray-300 italic">"La IA no hará viral tu contenido por sí sola. Lo que hace es multiplicar tu velocidad y ayudarte a producir mejores carruseles en menos tiempo."</p>
+                    <p class="text-xs text-brand-500 font-bold mt-2">— Extracto de la Guía</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta (Checkout) -->
+    <section id="checkout" class="py-16 px-6 relative w-full">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Accede al Documento Oficial</h2>
+                <p class="text-gray-400">Lectura en cualquier dispositivo (Móvil, PC, Tablet). Descarga instantánea en PDF.</p>
+            </div>
+
+            <!-- Contenedor Principal -->
+            <div class="flex flex-col md:flex-row gap-6 md:gap-0">
+                
+                <!-- Qué incluye (Izquierda) -->
+                <div class="glass-panel border border-white/10 rounded-3xl md:rounded-r-none md:border-r-0 p-8 md:p-12 w-full md:w-3/5 relative z-10">
+                    <h3 class="text-2xl font-bold text-white mb-2">El Método ATLAS</h3>
+                    <p class="text-sm text-brand-500 font-bold mb-8 tracking-widest uppercase">Edición 2026</p>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <span class="text-gray-200 font-medium">Guía completa en PDF (65 Páginas)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <span class="text-gray-200 font-medium">Módulo de validación de Nichos</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <span class="text-gray-200 font-medium">El "Prompt Definitivo" para usar con Gemini/ChatGPT</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <span class="text-gray-200 font-medium">Secretos de retención para Carruseles</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contenedor Derecho (Caja y Pagos) -->
+                <div class="w-full md:w-2/5 flex flex-col items-center">
+                    <!-- Checkout y Precio CON BORDE LUMINOSO -->
+                    <div class="glow-border-box w-full p-8 md:p-10 flex flex-col justify-center items-center text-center md:rounded-l-none relative z-10">
+                        
+                        <!-- Temporizador y Oferta -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between bg-white/5 border border-white/10 px-4 py-3 rounded-xl mb-8 w-full gap-2">
+                            <!-- Oferta Left en ROJO -->
+                            <div class="flex items-center gap-2">
+                                <span class="bg-red-600 text-white text-[10px] font-black px-2 py-1 rounded uppercase tracking-wider">OFERTA</span>
+                                <span class="text-brand-500 font-bold text-sm">-50% DCTO</span>
+                            </div>
+                            <!-- Timer Right -->
+                            <div class="flex items-center gap-1.5 text-gray-300 text-xs font-bold uppercase tracking-wider">
+                                <svg class="w-3.5 h-3.5 animate-pulse text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span id="countdown" class="font-mono text-[13px] text-white">
+                                    <span id="t-days">02</span>d : 
+                                    <span id="t-hours">14</span>h : 
+                                    <span id="t-mins">00</span>m
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-1">Acceso de por vida</p>
+                        
+                        <div class="mb-6 flex flex-col items-center">
+                            <span class="text-gray-500 line-through text-2xl font-medium">$39.99</span>
+                            <div class="flex items-start justify-center gap-1">
+                                <span class="text-xl font-bold text-brand-500 mt-2">$</span>
+                                <span class="text-7xl font-black text-white">19<span class="text-5xl">.99</span></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Botón conectado a Gumroad con animación Pulse -->
+                        <a href="https://atlasencorto.gumroad.com/l/Metodo-atlas?_gl=1*13qol6o*_ga*NTcxMzgzNTc3LjE3ODY3NDIxNjY.*_ga_6LJN6D94N6*czE3ODgwNDUyOTMkbzE1JGcxJHQxNzg4MDQ1Mjk3JGo1NiRsMCRoMA.." target="_blank" class="w-full py-4 px-6 rounded-xl btn-gold font-bold text-lg mb-2 block btn-pulse-scale shadow-lg shadow-brand-500/20">
+                            Descargar PDF Ahora
+                        </a>
+                    </div>
+                    
+                    <!-- Iconos de Pago Sólidos y Seguros (Afuera de la luz) -->
+                    <div class="w-full pt-6 flex flex-col items-center justify-center relative z-0">
+                        <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4">Pagos seguros procesados por Gumroad</p>
+                        
+                        <!-- Contenedor seguro para FontAwesome Icons -->
+                        <div class="flex items-center justify-center gap-5 text-gray-400 text-3xl">
+                            <!-- Utilizamos los íconos oficiales de FontAwesome para garantizar 0 deformidad -->
+                            <i class="fa-brands fa-cc-paypal hover:text-white transition-colors"></i>
+                            <i class="fa-brands fa-cc-visa hover:text-white transition-colors"></i>
+                            <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors"></i>
+                            <i class="fa-brands fa-cc-apple-pay hover:text-white transition-colors text-4xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preguntas Frecuentes (FAQ) -->
+    <section class="py-16 px-6 max-w-4xl mx-auto w-full border-t border-white/5 mt-10">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Preguntas Frecuentes</h2>
+            <p class="text-gray-400">Todo lo que necesitas saber antes de empezar.</p>
+        </div>
+        
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div class="glass-panel border border-white/10 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors">
+                    <span>¿En qué formato se entrega y cómo lo recibo?</span>
+                    <svg class="w-5 h-5 text-brand-500 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer px-6 text-gray-400 text-sm">
+                    <p class="pb-5">El Método ATLAS es un <strong>documento E-book en formato PDF (65 páginas)</strong>. Una vez completado el pago a través de Gumroad, serás redirigido automáticamente a la página de descarga y también recibirás un correo electrónico con el archivo para que puedas leerlo desde tu teléfono, PC o tablet en cualquier momento.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="glass-panel border border-white/10 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors">
+                    <span>¿Tengo que salir en cámara o grabar videos bailando?</span>
+                    <svg class="w-5 h-5 text-brand-500 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer px-6 text-gray-400 text-sm">
+                    <p class="pb-5">No. El método está 100% basado en la creación de <strong>carruseles (imágenes estáticas)</strong> apoyados con Inteligencia Artificial. Aprenderás a generar curiosidad, crear ganchos y retener a la audiencia sin necesidad de grabar tu rostro ni una sola vez.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="glass-panel border border-white/10 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors">
+                    <span>¿Necesito equipos caros o invertir en publicidad (Ads)?</span>
+                    <svg class="w-5 h-5 text-brand-500 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer px-6 text-gray-400 text-sm">
+                    <p class="pb-5">Cero dólares en publicidad. El sistema es <strong>100% crecimiento orgánico</strong> aprovechando el algoritmo de TikTok. Todo el proceso (ideas, imágenes y publicación) puedes realizarlo únicamente utilizando tu teléfono celular y conexión a internet.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="glass-panel border border-white/10 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors">
+                    <span>¿Es un pago único o una suscripción mensual?</span>
+                    <svg class="w-5 h-5 text-brand-500 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer px-6 text-gray-400 text-sm">
+                    <p class="pb-5">Es un <strong>pago único de $19.99 USD</strong>. No hay cobros ocultos ni mensualidades. Pagas una vez y obtienes acceso de por vida al documento del Método ATLAS a través de la plataforma segura de Gumroad.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ 5 -->
+            <div class="glass-panel border border-white/10 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors">
+                    <span>¿Funcionará para mi cuenta si estoy empezando desde cero?</span>
+                    <svg class="w-5 h-5 text-brand-500 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer px-6 text-gray-400 text-sm">
+                    <p class="pb-5">Sí, de hecho es ideal. La guía incluye un módulo completo sobre <strong>cómo preparar tu cuenta y validar un nicho</strong> (geografía, historia, curiosidades, finanzas, etc.) para que empieces a crecer siguiendo las reglas correctas de retención desde el día 1.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Simple -->
+    <footer class="py-10 border-t border-white/5 text-center px-6 w-full mt-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-black text-xl tracking-tighter text-white/50 mb-4 flex items-center justify-center gap-2">
+                <!-- Icono Tierra SVG Footer -->
+                <svg class="w-6 h-6 text-brand-500 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                ATLAS.
+            </div>
+            <p class="text-xs text-gray-600 mb-6 max-w-2xl mx-auto">
+                Este documento ha sido creado exclusivamente con fines educativos e informativos. Los resultados pueden variar según el esfuerzo y la ejecución. Este sitio no está afiliado, respaldado ni patrocinado por TikTok Inc. o ByteDance Ltd.
+            </p>
+            
+            <!-- Enlaces Legales y de Contacto (Abren popups) -->
+            <div class="flex justify-center gap-6 text-xs text-gray-400 font-bold mb-8 uppercase tracking-widest">
+                <button onclick="openModal('modal-soporte')" class="hover:text-brand-500 transition-colors cursor-pointer">Soporte</button>
+                <button onclick="openModal('modal-privacidad')" class="hover:text-brand-500 transition-colors cursor-pointer">Privacidad</button>
+                <button onclick="openModal('modal-terminos')" class="hover:text-brand-500 transition-colors cursor-pointer">Términos</button>
+            </div>
+
+            <!-- Botones de Redes Sociales (TikTok) con tus enlaces oficiales -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-6">
+                <!-- TikTok Atlas en Corto -->
+                <a href="https://www.tiktok.com/@atlasencorto?_r=1&_t=ZS-99HnEbRYk5c" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-brand-500/50 hover:text-white transition-all text-sm text-gray-300 font-bold w-full sm:w-auto justify-center">
+                    <i class="fa-brands fa-tiktok"></i>
+                    @atlasencorto
+                </a>
+                
+                <!-- TikTok Vzla en Corto -->
+                <a href="https://www.tiktok.com/@vzlaencorto?_r=1&_t=ZS-99HnIWghMYu" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-brand-500/50 hover:text-white transition-all text-sm text-gray-300 font-bold w-full sm:w-auto justify-center">
+                    <i class="fa-brands fa-tiktok"></i>
+                    @vzlaencorto
+                </a>
+            </div>
+
+            <p class="text-xs text-gray-700 mt-4">&copy; 2026 Atlas en Corto. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+
+    <!-- ========================================== -->
+    <!-- MODALES DE SOPORTE Y LEGALES (ADAPTADOS A GUMROAD) -->
+    <!-- ========================================== -->
+
+    <!-- Modal Soporte -->
+    <div id="modal-soporte" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm px-4 modal-wrapper">
+        <div class="bg-[#0f0f0f] border border-white/10 rounded-2xl p-6 md:p-8 max-w-lg w-full relative modal-body shadow-2xl">
+            <button onclick="closeModal('modal-soporte')" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl font-bold transition-colors">&times;</button>
+            <h3 class="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+                <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                Contacto y Soporte
+            </h3>
+            <div class="text-gray-400 text-sm space-y-4 mt-6">
+                <p>¿Tienes algún problema técnico con el pago o la descarga automática? Al procesar la compra mediante <strong>Gumroad</strong>, ellos se encargan de gestionar el acceso inmediato al archivo y procesar tu pago de forma segura. Puedes usar el soporte integrado de la plataforma para dudas sobre transacciones.</p>
+                <p>Sin embargo, si tienes dudas específicas sobre el contenido del "Método ATLAS", deseas consultarme algo directamente o tienes problemas para leer el PDF, escríbeme a mi correo personal. Te responderé lo más rápido posible.</p>
+                
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl text-center mt-6">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Correo Directo</p>
+                    <a href="mailto:atlasencorto@gmail.com" class="text-lg font-bold text-brand-500 hover:underline">atlasencorto@gmail.com</a>
+                </div>
+            </div>
+            <button onclick="closeModal('modal-soporte')" class="mt-8 w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors text-sm">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Privacidad -->
+    <div id="modal-privacidad" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm px-4 modal-wrapper">
+        <div class="bg-[#0f0f0f] border border-white/10 rounded-2xl p-6 md:p-8 max-w-lg w-full relative modal-body shadow-2xl max-h-[80vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeModal('modal-privacidad')" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl font-bold transition-colors">&times;</button>
+            <h3 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4">Política de Privacidad</h3>
+            <div class="text-gray-400 text-sm space-y-4">
+                <p><strong>1. Plataforma Segura:</strong> La venta, el cobro y la distribución del "Método ATLAS" se realiza exclusivamente a través de <strong>Gumroad</strong>, una de las plataformas de productos digitales más seguras y respetadas a nivel mundial. Nosotros (Atlas en Corto) <strong>nunca</strong> almacenamos, procesamos, ni tenemos acceso a los datos de tu tarjeta de crédito o información bancaria confidencial.</p>
+                <p><strong>2. Uso del Correo Electrónico:</strong> Gumroad nos comparte únicamente el correo electrónico que utilizaste al momento de hacer la compra. Este correo se utilizará de forma exclusiva para garantizar que recibas el enlace de descarga de tu PDF, enviarte el recibo de compra y, excepcionalmente, hacerte llegar actualizaciones gratuitas de la guía.</p>
+                <p><strong>3. Confidencialidad:</strong> Tu correo electrónico y cualquier otra información de contacto jamás será vendida, alquilada, ni cedida a terceros bajo ninguna circunstancia. Respetamos tu bandeja de entrada.</p>
+            </div>
+            <button onclick="closeModal('modal-privacidad')" class="mt-8 w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors text-sm">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Modal Términos -->
+    <div id="modal-terminos" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm px-4 modal-wrapper">
+        <div class="bg-[#0f0f0f] border border-white/10 rounded-2xl p-6 md:p-8 max-w-lg w-full relative modal-body shadow-2xl max-h-[80vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeModal('modal-terminos')" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl font-bold transition-colors">&times;</button>
+            <h3 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4">Términos y Condiciones</h3>
+            <div class="text-gray-400 text-sm space-y-4">
+                <p>Al adquirir el "Método ATLAS", aceptas los siguientes términos dictados por el autor (Atlas en Corto, 2026):</p>
+                <p><strong>Derechos de Propiedad Intelectual:</strong> Este ebook es propiedad intelectual exclusiva de <em>Atlas en Corto</em>. Queda terminantemente prohibida la reproducción, distribución, modificación, reventa o comercialización total o parcial de todo el material, por cualquier medio, sin la autorización previa y por escrito del autor. Adquieres una licencia de uso personal y no transferible.</p>
+                <p><strong>Procesamiento de Pago y Descarga:</strong> Al ser un producto 100% digital e intangible, la entrega se realiza de forma automática e inmediata al procesarse el pago mediante la plataforma <strong>Gumroad</strong>. Es tu responsabilidad proporcionar un correo electrónico válido para recibir el acceso.</p>
+                <p><strong>Políticas de Reembolso:</strong> Todas las transacciones comerciales, gestión de facturación y solicitudes de reembolso se rigen bajo las políticas y normativas establecidas por <strong>Gumroad</strong> para productos digitales. Si existe algún inconveniente grave con la visualización del archivo, puedes contactarnos a través del correo de soporte.</p>
+                <p><strong>Limitación de Responsabilidad:</strong> Este contenido ha sido creado exclusivamente con fines educativos e informativos. Los resultados orgánicos obtenidos al aplicar las estrategias descritas dependerán del esfuerzo, la constancia, la creatividad y la ejecución individual de cada creador. No garantizamos resultados idénticos a los del autor.</p>
+            </div>
+            <button onclick="closeModal('modal-terminos')" class="mt-8 w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors text-sm">Entendido</button>
+        </div>
+    </div>
+
+
+    <!-- Scripts (Temporizador en Bucle, FAQ y Modales) -->
+    <script>
+        // --- 1. Lógica del Temporizador en Bucle ---
+        function startTimer() {
+            const storageKey = 'atlasPdfTimerEnd';
+            let endTime = localStorage.getItem(storageKey);
+            
+            // Duración del temporizador: 2 días y 14 horas
+            const duration = (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000); 
+            const now = new Date().getTime();
+
+            // Reiniciar si no existe o si ya expiró el tiempo
+            if (!endTime || now > endTime) {
+                endTime = now + duration;
+                localStorage.setItem(storageKey, endTime);
+            }
+
+            const timerUpdate = setInterval(() => {
+                const currentTime = new Date().getTime();
+                const timeLeft = endTime - currentTime;
+
+                // Cuando llega a cero, borramos el registro y reiniciamos el ciclo
+                if (timeLeft <= 0) {
+                    clearInterval(timerUpdate);
+                    localStorage.removeItem(storageKey);
+                    startTimer(); 
+                    return;
+                }
+
+                // Matemáticas del tiempo
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+                // Pintar en HTML
+                document.getElementById('t-days').innerText = days.toString().padStart(2, '0');
+                document.getElementById('t-hours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('t-mins').innerText = minutes.toString().padStart(2, '0');
+            }, 1000);
+        }
+        
+        // --- 2. Lógica del Acordeón FAQ ---
+        function initFAQ() {
+            const toggles = document.querySelectorAll('.faq-toggle');
+            
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    // Cerrar todos los demás primero
+                    toggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            otherToggle.nextElementSibling.classList.remove('open');
+                            otherToggle.querySelector('svg').style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Alternar el actual
+                    const answer = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('svg');
+                    
+                    if (answer.classList.contains('open')) {
+                        answer.classList.remove('open');
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        answer.classList.add('open');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        }
+
+        // --- 3. Lógica de los Modales (Soporte, Privacidad, Términos) ---
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('modal-active');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Bloquear scroll de fondo
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('modal-active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // Cerrar modales si se hace clic por fuera del contenido (en el fondo oscuro)
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-wrapper')) {
+                closeModal(event.target.id);
+            }
+        }
+
+        // Iniciar todo al cargar
+        window.onload = () => {
+            startTimer();
+            initFAQ();
+        };
+    </script>
+</body>
+</html>
